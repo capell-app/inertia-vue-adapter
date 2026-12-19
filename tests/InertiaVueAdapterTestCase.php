@@ -13,6 +13,7 @@ use Capell\Inertia\Providers\InertiaServiceProvider;
 use Capell\InertiaVueAdapter\Providers\InertiaVueAdapterServiceProvider;
 use Capell\LayoutBuilder\LayoutBuilderServiceProvider;
 use Capell\Tests\Packages\PackagesTestCase;
+use Capell\Tests\Support\ManifestProviders;
 use Illuminate\Foundation\Application;
 use Override;
 
@@ -41,7 +42,7 @@ abstract class InertiaVueAdapterTestCase extends PackagesTestCase
             CapellServiceProvider::class,
             FrontendServiceProvider::class,
             ApiServiceProvider::class,
-            LayoutBuilderServiceProvider::class,
+            ...ManifestProviders::for('layout-builder'),
             InertiaServiceProvider::class,
             InertiaVueAdapterServiceProvider::class,
         ];
